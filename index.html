@@ -1,0 +1,545 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Something for You ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff8f5;
+    color: #76545e;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.8;
+}
+
+header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #fff1f1, #fffaf5);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: 400;
+    color: #b85c73;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* MUSIC PLAYER */
+
+.music-container {
+    margin-top: 30px;
+    width: 100%;
+    max-width: 400px;
+    padding: 25px;
+    background: #fffdf9;
+    border: 1px solid #f0dce0;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px #74435212;
+}
+
+.music-container h3 {
+    font-family: 'Playfair Display', serif;
+    color: #b85c73;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.music-info {
+    font-size: 13px;
+    margin-bottom: 18px;
+    letter-spacing: 0 !important;
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.music-controls button {
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: #b85c73;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.music-controls button:hover {
+    background: #98465c;
+    transform: scale(1.05);
+}
+
+.music-container audio {
+    display: none;
+}
+
+.progress-container {
+    margin-top: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #f0dce0;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #b85c73;
+    border-radius: 10px;
+}
+
+.music-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 7px;
+    color: #a17b83;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: #b85c73;
+    margin-bottom: 15px;
+}
+
+.section-sub {
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* LETTER */
+
+.letter {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 40px;
+    background: #fffdf9;
+    border: 1px solid #f0dce0;
+    border-radius: 15px;
+    box-shadow: 0 15px 45px #74435212;
+    text-align: left;
+}
+
+.letter p {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 2;
+    white-space: pre-wrap;
+}
+
+/* DRAWING */
+
+.drawing-container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 30px;
+    text-align: center;
+    background: #fffdf9;
+    border: 1px solid #f0dce0;
+    border-radius: 18px;
+    box-shadow: 0 18px 55px #74435212;
+}
+
+.my-drawing {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 30px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #f0dce0;
+    box-shadow: 0 10px 30px #74435218;
+    transition: 0.4s;
+}
+
+.my-drawing:hover {
+    transform: scale(1.02);
+}
+
+.image-error {
+    display: none;
+    max-width: 450px;
+    margin: 0 auto 30px;
+    padding: 25px;
+    background: #fff1f1;
+    border: 1px dashed #d99aaa;
+    border-radius: 12px;
+    color: #b85c73;
+}
+
+.drawing-message h3 {
+    font-family: 'Playfair Display', serif;
+    color: #b85c73;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.drawing-message p {
+    color: #76545e;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 2;
+    white-space: pre-wrap;
+}
+
+/* MESSAGE FORM */
+
+.message-form {
+    max-width: 550px;
+    margin: 35px auto;
+}
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e8cbd2;
+    border-radius: 10px;
+    background: #fffdf9;
+    font-family: 'Poppins', sans-serif;
+}
+
+.message-form button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #b85c73;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.message-form button:hover {
+    background: #98465c;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px;
+    text-align: center;
+    background: #fff1f1;
+    font-family: 'Playfair Display', serif;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .letter {
+        padding: 25px;
+    }
+
+    .drawing-container {
+        padding: 20px;
+    }
+
+    .drawing-message h3 {
+        font-size: 25px;
+    }
+
+    .music-container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+
+<header>
+    <h1>A Little Something for You ♡</h1>
+
+    <p>Made with care, just for you.</p>
+
+    <!-- MUSIC PLAYER -->
+
+    <div class="music-container">
+        <h3>I know you love this song♡</h3>
+
+        <p class="music-info">
+            Fall In Love Alone — Stacey Ryan
+        </p>
+
+        <audio id="ourSong" preload="metadata">
+            <source src="./our-song.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <div class="music-controls">
+            <button
+                id="playButton"
+                onclick="toggleMusic()"
+                aria-label="Play music"
+            >
+                ▶
+            </button>
+        </div>
+
+        <div class="progress-container">
+            <div
+                class="progress-bar"
+                id="progressBar"
+                onclick="seekMusic(event)"
+            >
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <div class="music-time">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <p style="font-size: 12px; margin-top: 15px; letter-spacing: 0;">
+            
+           <p>Play the song while reading♡
+        </p>
+    </div>
+</header>
+
+<!-- LETTER -->
+
+<section id="letter">
+
+    <h2>A Letter for You</h2>
+
+    <p class="section-sub">
+        Some words I wanted you to read.
+    </p>
+
+    <div class="letter">
+
+        <p>Dear Amber,
+
+Ambilis Ng panahon no? It's been a 4 years simula nung grade 8 Tayo and duon ko din nasimulang unti-unting na develop Yung nararamdaman ko para sayo. Apat na taon na Yung nakalipas pero Hindi padin kumukupas Yung nararamdaman ko para sayo walang gabing Hindi kita naisip bawat Araw Ikaw Yung palaging iniisip ko Hanggang Ngayon. Sobrang dami Kong tanong Sayo kung kamusta kana kaya? Kung ok ka lang kaya Jan? Bakit Hindi mo I accept Yung friend req ko Sayo? Bat parang pakiramdam ko parang umiiwas ka saken? Bakit nung huling chat natin sinabi Mona wag na Muna tayong magusap? At kung nasaan kana kaya? Nalungkot Ako Ng sobra nung nabalitaan Kong nasa ibang bansa kana pala at Hindi ka man lang nagpaalam:(
+
+Anyway patuloy padin Ako kahit mahirap kahit madaming pagsubok Working student na Pala ako Ngayon nagbebenta Ako Ng siopao sa buendia sa may manila kapag napadaan ka Minsan don kung sakali man puntahan Moko magtanong kalang sa mga vendors don sa may bbl sabihin mo lang Kilala nyo po si siopao sasabihan Nila ako.
+
+Pero sana I hope na ok kalang Jan and you're doing well sa ano Mang Bagay! Keep safe palagi ha! Kamustahin mo nmn Ako Minsan kapag may time! tandaan mo palagi there's always a Jake na naghihintay para Sayo Hindi ko ineeexpect na magugustuhan mo din Ako but I'm always here for you and I'm always happy whatever your decisions is.
+
+Pasensya nadin kay Jared ko pinakiusap na I send Sayo to Hindi Kase kita ma contact Hindi Moko inaaccept! Hahaha just kidding!
+
+
+I hope this little website makes you smile.
+
+With love,
+Jake♡</p>
+
+    </div>
+
+</section>
+
+<!-- DRAWING -->
+
+<section id="pictures">
+
+    <h2>A Little Something</h2>
+
+    <p class="section-sub">
+        Something I made while waiting for you.
+    </p>
+
+    <div class="drawing-container">
+
+        <img
+            src="./my-drawing.jpg"
+            alt="A drawing made for you"
+            class="my-drawing"
+            onerror="showImageError()"
+        >
+
+        <div class="image-error" id="imageError">
+            <p>♡ Your drawing could not be loaded.</p>
+            <p>Please check if the file is named exactly:</p>
+            <strong>my-drawing.jpg</strong>
+        </div>
+
+        <div class="drawing-message">
+
+            <h3>For You ♡</h3>
+
+            <p>Its your baby pic
+
+I hope I can give this to you
+when you return to the Philippines.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MESSAGE FORM -->
+
+<section id="message">
+
+    <h2>Leave Me a Message</h2>
+
+    <p class="section-sub">
+        I'd love to hear from you.
+    </p>
+
+    <form
+    class="message-form"
+    action="https://formspree.io/f/xwlbazaa"
+    method="POST"
+>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Your name"
+            required
+        >
+
+        <textarea
+            name="message"
+            rows="5"
+            placeholder="Write something..."
+            required
+        ></textarea>
+
+        <button type="submit">
+            Send Message ♡
+        </button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    Made with love ♡
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function showImageError() {
+    document.getElementById("imageError").style.display = "block";
+}
+
+/* MUSIC PLAYER */
+
+const ourSong = document.getElementById("ourSong");
+const playButton = document.getElementById("playButton");
+const progress = document.getElementById("progress");
+const progressBar = document.getElementById("progressBar");
+const currentTimeDisplay = document.getElementById("currentTime");
+const durationDisplay = document.getElementById("duration");
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+}
+
+function toggleMusic() {
+    if (ourSong.paused) {
+        ourSong.play().then(() => {
+            playButton.textContent = "Ⅱ";
+            playButton.setAttribute("aria-label", "Pause music");
+        }).catch(() => {
+            alert("Music could not play. Please check that our-song.mp3 is in the same folder as index.html.");
+        });
+    } else {
+        ourSong.pause();
+        playButton.textContent = "▶";
+        playButton.setAttribute("aria-label", "Play music");
+    }
+}
+
+/* UPDATE PROGRESS */
+
+ourSong.addEventListener("loadedmetadata", () => {
+    durationDisplay.textContent = formatTime(ourSong.duration);
+});
+
+ourSong.addEventListener("timeupdate", () => {
+    if (ourSong.duration) {
+        const percentage = (ourSong.currentTime / ourSong.duration) * 100;
+
+        progress.style.width = percentage + "%";
+        currentTimeDisplay.textContent = formatTime(ourSong.currentTime);
+    }
+});
+
+/* SEEK MUSIC */
+
+function seekMusic(event) {
+    if (!ourSong.duration) return;
+
+    const rect = progressBar.getBoundingClientRect();
+    const position = (event.clientX - rect.left) / rect.width;
+
+    ourSong.currentTime = Math.max(
+        0,
+        Math.min(1, position)
+    ) * ourSong.duration;
+}
+
+/* WHEN SONG ENDS */
+
+ourSong.addEventListener("ended", () => {
+    playButton.textContent = "▶";
+    playButton.setAttribute("aria-label", "Play music");
+    progress.style.width = "0%";
+    currentTimeDisplay.textContent = "0:00";
+});
+</script>
+
+</body>
+</html>
+```
